@@ -10,10 +10,8 @@ int main(){
     for (int i = 0; i < n; ++i) {
         cin>>ws[i]>>vs[i];
     }
-    DP[ws[0]] = vs[0];
-    for (int i = 1; i < n; ++i) {
-        for (int c = w; c >= 1; --c) {
-            if (c - ws[i] >= 0)
+    for (int i = 0; i < n; ++i) {
+        for (int c = w; c >= ws[i]; --c) {
             DP[c] = max(DP[c], DP[c - ws[i]] + vs[i]);
         }
     }
