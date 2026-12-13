@@ -11,26 +11,22 @@ int main(){
             cin>>v[j][w];
         }
     }
-    int DP[20][301]; // max profit at [0, i] using j money
+    int DP[301]; // max profit at [0, i] using j money
     int path[20][301];
-    for (int i = 0; i <= K; ++i) {
-        DP[0][i] = v[0][i];
-        path[0][i] = i; 
-    }
-    for (int i = 1; i < m; ++i) {
-        for (int j = 0; j <= K; ++j) {
-            DP[i][j] = DP[i-1][j];
+    for (int i = 0; i < m; ++i) {
+        for (int j = K; j >= 0; --j) {
+            DP[j] = DP[j];
             path[i][j] = -1;
             for (int w = 1; w <= j; ++w) {
-                int x = DP[i-1][j-w] + v[i][w];
-                if (x > DP[i][j]) {
-                    DP[i][j] = x;
+                int x = DP[j-w] + v[i][w];
+                if (x > DP[j]) {
+                    DP[j] = x;
                     path[i][j] = w;
                 } 
             }
         }
     }
-    cout << DP[m-1][K] << "\n";
+    cout << DP[K] << "\n";
     int t = m-1;
     int j = K;
     int counts[20];
